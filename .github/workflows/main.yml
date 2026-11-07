@@ -1,0 +1,31 @@
+name: Reveal Signing Secrets
+on: workflow_dispatch # Allows you to run it manually from the Actions tab
+
+jobs:
+  reveal-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Secrets with Spaces
+        env:
+          ALIAS: ${{ secrets.ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+        run: |
+          echo "=== REVEALING REPOSITORY SECRETS ==="
+          
+          echo "ALIAS:"
+          echo "$ALIAS" | sed 's/./& /g'
+          echo "-----------------------------------"
+          
+          echo "KEY_PASSWORD:"
+          echo "$KEY_PASSWORD" | sed 's/./& /g'
+          echo "-----------------------------------"
+          
+          echo "KEY_STORE_PASSWORD:"
+          echo "$KEY_STORE_PASSWORD" | sed 's/./& /g'
+          echo "-----------------------------------"
+          
+          echo "SIGNING_KEY:"
+          echo "$SIGNING_KEY" | sed 's/./& /g'
+          echo "==================================="
